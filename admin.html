@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ایڈمن کنٹرول پینل | علماءِ اسلام</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Jameel Noori Nastaleeq';
+      src: url('https://fonts.cdnfonts.com/s/17395/JameelNooriNastaleeq.woff') format('woff'),
+           url('https://cdn.jsdelivr.net/gh/m-bilal-96/urdu-fonts/Jameel-Noori-Nastaleeq.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    * {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+    }
+    .font-latin, [dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    }
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 2.2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- لاگ ان اسکرین -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-900 via-brand-800 to-slate-900">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-teal-200">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-700 text-white flex items-center justify-center text-3xl font-bold shadow-lg mb-4">
+          ع
+        </div>
+        <h1 class="text-3xl font-bold text-slate-900">ایڈمن کنٹرول پینل</h1>
+        <p class="text-slate-600 text-base mt-1">علماءِ اسلام — حضرت مولانا مفتی محمد حسن صاحب</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">پاسورڈ درج کریں</label>
+          <input type="password" id="loginPassword" required dir="ltr" placeholder="••••••••"
+            class="w-full p-3.5 rounded-xl border-2 border-slate-200 focus:border-brand-600 focus:outline-none text-left font-latin text-lg" />
+        </div>
+        <p id="loginError" class="hidden text-red-600 text-sm font-bold text-center">پاسورڈ غلط ہے، دوبارہ کوشش کریں۔</p>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-lg shadow-lg transition">
+          لاگ ان کریں
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <a href="index.html" class="text-sm text-brand-700 font-bold hover:underline">← ویب سائٹ پر واپس جائیں</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ڈیش بورڈ اسکرین -->
+  <div id="dashboardScreen" class="hidden flex-grow flex flex-col">
+    
+    <!-- ہیڈر -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center font-bold text-xl">ع</div>
+          <div>
+            <h1 class="text-xl font-bold">علماءِ اسلام — کنٹرول پینل</h1>
+            <p class="text-xs text-teal-300">بیانات اور موضوعات کا مکمل انتظام</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="index.html" target="_blank" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-sm font-bold border border-slate-700 transition">
+            ویب سائٹ دیکھیں ↗
+          </a>
+          <button onclick="logout()" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-sm font-bold transition">
+            لاگ آؤٹ
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- مین مواد -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow space-y-8">
+
+      <!-- شماریات اور ایکشن بار -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-slate-500 text-sm font-bold">کل بیانات</p>
+            <h2 id="statTotal" class="text-3xl font-bold text-slate-900 font-latin mt-1">0</h2>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-2xl">🎙️</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-slate-500 text-sm font-bold">کل موضوعات</p>
+            <h2 id="statCats" class="text-3xl font-bold text-slate-900 font-latin mt-1">0</h2>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-2xl">📂</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center gap-3">
+          <button onclick="openFormModal()" class="flex-grow py-3 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base shadow transition">
+            + نیا بیان شامل کریں
+          </button>
+          <button onclick="exportJson()" title="ڈیٹا بیک اپ ڈاؤن لوڈ کریں" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm border border-slate-300 transition">
+            📥 بیک اپ
+          </button>
+        </div>
+      </div>
+
+      <!-- بیانات کی فہرست (ورڈپریس اسٹائل ٹیبل) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h3 class="text-2xl font-bold text-slate-900">تمام بیانات</h3>
+          <input type="text" id="adminSearch" oninput="renderTable()" placeholder="بیان تلاش کریں..."
+            class="px-4 py-2 rounded-xl border border-slate-300 focus:border-brand-600 focus:outline-none text-sm w-full sm:w-64" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
+              <tr>
+                <th class="py-3.5 px-5 font-bold">عنوان</th>
+                <th class="py-3.5 px-5 font-bold">موضوع</th>
+                <th class="py-3.5 px-5 font-bold">دورانیہ</th>
+                <th class="py-3.5 px-5 font-bold">یوٹیوب آئی ڈی</th>
+                <th class="py-3.5 px-5 font-bold text-center">عمل</th>
+              </tr>
+            </thead>
+            <tbody id="bayanTableBody" class="divide-y divide-slate-100 text-base">
+              <!-- جے ایس سے لوڈ ہوگا -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- موضوعات کا انتظام -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-2xl font-bold text-slate-900 mb-4">موضوعات (Categories) کا انتظام</h3>
+        <form onsubmit="addCategory(event)" class="flex gap-3 mb-5 max-w-md">
+          <input type="text" id="newCatInput" required placeholder="نیا موضوع لکھیں..."
+            class="flex-grow px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 focus:outline-none text-sm" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition">
+            شامل کریں
+          </button>
+        </form>
+        <div id="catTagsContainer" class="flex flex-wrap gap-2.5">
+          <!-- جے ایس سے لوڈ ہوگا -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Add / Edit ماڈل -->
+  <div id="formModal" class="fixed inset-0 bg-slate-950/70 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
+      <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-teal-50/70">
+        <h4 id="modalTitle" class="text-xl font-bold text-teal-900">نیا بیان شامل کریں</h4>
+        <button onclick="closeFormModal()" class="text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-200">✕</button>
+      </div>
+
+      <form onsubmit="saveBayan(event)" class="p-6 space-y-4 text-sm">
+        <input type="hidden" id="editId" value="" />
+
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">بیان کا عنوان *</label>
+          <input type="text" id="fieldTitle" required placeholder="مثلاً: توبہ کی حقیقت"
+            class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">موضوع *</label>
+          <select id="fieldCategory" required class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            <!-- جے ایس سے لوڈ ہوگا -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">یوٹیوب ویڈیو لنک *</label>
+          <input type="text" id="fieldYt" required dir="ltr" placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none font-latin text-left" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">دورانیہ</label>
+            <input type="text" id="fieldDuration" placeholder="مثلاً: 45 منٹ"
+              class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">تاریخ</label>
+            <input type="date" id="fieldDate"
+              class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">مختصر خلاصہ</label>
+          <textarea id="fieldDesc" rows="3" placeholder="بیان کا مختصر تعارف..."
+            class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeFormModal()" class="px-5 py-2.5 rounded-full bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">
+            منسوخ
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-brand-700 hover:bg-brand-800 text-white font-bold shadow">
+            محفوظ کریں
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS = "ulama@2026";
+    const STORAGE_KEY = "ulama_portal_v5";
+
+    const defaultData = {
+      categories: [
+        "سبھی بیانات",
+        "اصلاحِ نفس و تزکیہ",
+        "عقائد و ایمانیات",
+        "فقہی مسائل و رہنمائی",
+        "سیرتِ طیبہ ﷺ",
+        "تفاسیر و قرآنی دروس",
+        "معاشرتی آداب و تربیت"
+      ],
+      bayanat: [
+        {
+          id: "item-1",
+          title: "توبہ کی حقیقت اور استغفار کے روحانی اثرات",
+          category: "اصلاحِ نفس و تزکیہ",
+          youtube_url: "https://www.youtube.com/watch?v=ZRqNATeQ-2E",
+          youtube_id: "ZRqNATeQ-2E",
+          duration: "بیان",
+          date: "2024-01-01",
+          description: "انسان سے خطا ہو جانا فطری امر ہے، لیکن سچی توبہ اور اللہ تعالیٰ کی طرف رجوع کرنے کے آداب اور باطنی پاکیزگی کے حصول پر پرتاثیر خطاب۔"
+        },
+        {
+          id: "item-2",
+          title: "نماز میں خشوع و خضوع اور قلبی حضوری",
+          category: "فقہی مسائل و رہنمائی",
+          youtube_url: "https://www.youtube.com/watch?v=Gthy9PvSPt4",
+          youtube_id: "Gthy9PvSPt4",
+          duration: "بیان",
+          date: "2024-01-01",
+          description: "نماز کو بے خیالی و وسوسوں سے بچانے اور قلبی حضوری کے ساتھ بارگاہِ الٰہی میں کھڑے ہونے کی مسنون و عملی تدابیر۔"
+        },
+        {
+          id: "item-3",
+          title: "رزقِ حلال کی برکات اور شبہات سے بچاؤ",
+          category: "معاشرتی آداب و تربیت",
+          youtube_url: "https://www.youtube.com/watch?v=D8B9lQoMoRY",
+          youtube_id: "D8B9lQoMoRY",
+          duration: "بیان",
+          date: "2024-01-01",
+          description: "حلال کمائی کی برکت، دعا کی قبولیت پر اس کا گہرا اثر اور دورِ حاضر کے مشکوک معاملات سے بچنے کے سنہری اصول۔"
+        },
+        {
+          id: "item-4",
+          title: "سیرتِ نبوی ﷺ اور موجودہ دور کے تقاضے",
+          category: "سیرتِ طیبہ ﷺ",
+          youtube_url: "https://www.youtube.com/watch?v=QmdvpNQWrHE",
+          youtube_id: "QmdvpNQWrHE",
+          duration: "بیان",
+          date: "2024-01-01",
+          description: "نبی اکرم ﷺ کے اخلاقِ حسنہ، حلم و عفو اور امتی کے لیے آپ ﷺ کے اسوۂ کامل کی عملی روشنی میں زندگی گزارنے کا طریقہ۔"
+        }
+      ]
+    };
+
+    let store = null;
+
+    function checkAuth() {
+      if (sessionStorage.getItem("ulama_admin_auth") === "true") {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("dashboardScreen").classList.remove("hidden");
+        loadStore();
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("loginPassword").value;
+      if (pass === ADMIN_PASS) {
+        sessionStorage.setItem("ulama_admin_auth", "true");
+        document.getElementById("loginError").classList.add("hidden");
+        checkAuth();
+      } else {
+        document.getElementById("loginError").classList.remove("hidden");
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("ulama_admin_auth");
+      location.reload();
+    }
+
+    function loadStore() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          store = JSON.parse(saved);
+        } catch {
+          store = JSON.parse(JSON.stringify(defaultData));
+        }
+      } else {
+        store = JSON.parse(JSON.stringify(defaultData));
+        saveStore();
+      }
+      refreshUI();
+    }
+
+    function saveStore() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    }
+
+    function refreshUI() {
+      document.getElementById("statTotal").textContent = store.bayanat.length;
+      document.getElementById("statCats").textContent = store.categories.filter(c => c !== "سبھی بیانات").length;
+      renderTable();
+      renderCategories();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("bayanTableBody");
+      const q = document.getElementById("adminSearch").value.trim().toLowerCase();
+      tbody.innerHTML = "";
+
+      const list = store.bayanat.filter(b => {
+        if (!q) return true;
+        return (b.title + " " + b.category).toLowerCase().includes(q);
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">کوئی بیان موجود نہیں ہے۔</td></tr>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="py-4 px-5 font-bold text-slate-900">${item.title}</td>
+          <td class="py-4 px-5"><span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">${item.category}</span></td>
+          <td class="py-4 px-5 text-slate-600 text-sm">${item.duration || "بیان"}</td>
+          <td class="py-4 px-5 font-latin text-xs text-slate-500" dir="ltr">${item.youtube_id}</td>
+          <td class="py-4 px-5 text-center space-x-2 space-x-reverse">
+            <button onclick="openFormModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white text-xs font-bold border border-sky-200 transition">
+              ترمیم
+            </button>
+            <button onclick="deleteBayan('${item.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-bold border border-red-200 transition">
+              حذف
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("catTagsContainer");
+      const select = document.getElementById("fieldCategory");
+      container.innerHTML = "";
+      select.innerHTML = "";
+
+      store.categories.forEach(cat => {
+        if (cat === "سبھی بیانات") return;
+
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+
+        const tag = document.createElement("span");
+        tag.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-sm font-bold border border-slate-200";
+        tag.innerHTML = `
+          <span>${cat}</span>
+          <button onclick="deleteCategory('${cat.replace(/'/g, "\\'")}')" class="text-red-500 hover:text-red-700 font-bold" title="حذف کریں">×</button>
+        `;
+        container.appendChild(tag);
+      });
+    }
+
+    function addCategory(e) {
+      e.preventDefault();
+      const val = document.getElementById("newCatInput").value.trim();
+      if (!val || store.categories.includes(val)) return;
+      store.categories.push(val);
+      saveStore();
+      document.getElementById("newCatInput").value = "";
+      refreshUI();
+    }
+
+    function deleteCategory(cat) {
+      if (!confirm(`کیا آپ واقعی "${cat}" موضوع کو حذف کرنا چاہتے ہیں؟`)) return;
+      store.categories = store.categories.filter(c => c !== cat);
+      saveStore();
+      refreshUI();
+    }
+
+    function openFormModal(id = null) {
+      document.getElementById("editId").value = id || "";
+      if (id) {
+        const item = store.bayanat.find(x => x.id === id);
+        if (!item) return;
+        document.getElementById("modalTitle").textContent = "بیان میں ترمیم کریں";
+        document.getElementById("fieldTitle").value = item.title;
+        document.getElementById("fieldCategory").value = item.category;
+        document.getElementById("fieldYt").value = item.youtube_url;
+        document.getElementById("fieldDuration").value = item.duration || "";
+        document.getElementById("fieldDate").value = item.date || "";
+        document.getElementById("fieldDesc").value = item.description || "";
+      } else {
+        document.getElementById("modalTitle").textContent = "نیا بیان شامل کریں";
+        document.getElementById("fieldTitle").value = "";
+        document.getElementById("fieldYt").value = "";
+        document.getElementById("fieldDuration").value = "";
+        document.getElementById("fieldDate").value = new Date().toISOString().split('T')[0];
+        document.getElementById("fieldDesc").value = "";
+      }
+      document.getElementById("formModal").classList.remove("hidden");
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.add("hidden");
+    }
+
+    function extractYtId(url) {
+      const reg = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+      const m = url.match(reg);
+      return (m && m[2].length === 11) ? m[2] : null;
+    }
+
+    function saveBayan(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const title = document.getElementById("fieldTitle").value.trim();
+      const category = document.getElementById("fieldCategory").value;
+      const ytUrl = document.getElementById("fieldYt").value.trim();
+      const duration = document.getElementById("fieldDuration").value.trim() || "بیان";
+      const date = document.getElementById("fieldDate").value || new Date().toISOString().split('T')[0];
+      const desc = document.getElementById("fieldDesc").value.trim();
+
+      const ytId = extractYtId(ytUrl);
+      if (!ytId) {
+        alert("براہ کرم درست یوٹیوب ویڈیو لنک درج کریں!");
+        return;
+      }
+
+      if (editId) {
+        const idx = store.bayanat.findIndex(x => x.id === editId);
+        if (idx !== -1) {
+          store.bayanat[idx] = { id: editId, title, category, youtube_url: ytUrl, youtube_id: ytId, duration, date, description: desc };
+        }
+      } else {
+        store.bayanat.unshift({
+          id: "item-" + Date.now(),
+          title,
+          category,
+          youtube_url: ytUrl,
+          youtube_id: ytId,
+          duration,
+          date,
+          description: desc
+        });
+      }
+
+      saveStore();
+      refreshUI();
+      closeFormModal();
+    }
+
+    function deleteBayan(id) {
+      if (!confirm("کیا آپ واقعی یہ بیان حذف کرنا چاہتے ہیں؟")) return;
+      store.bayanat = store.bayanat.filter(x => x.id !== id);
+      saveStore();
+      refreshUI();
+    }
+
+    function exportJson() {
+      const str = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(store, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", str);
+      a.setAttribute("download", "bayanat.json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    window.addEventListener("DOMContentLoaded", checkAuth);
+  </script>
+</body>
+</html>
