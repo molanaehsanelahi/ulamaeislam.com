@@ -239,15 +239,15 @@
       <div class="max-w-2xl">
         <div class="flex items-center gap-3 mb-2 flex-wrap">
           <span class="px-4 py-1 rounded-full bg-amberAccent-500 text-slate-950 text-xs sm:text-sm font-bold shadow-sm">
-            خصوصی منتخب خطاب
+            تازہ ترین منتخب بیان
           </span>
-          <span class="text-sm sm:text-base text-teal-200 font-latin font-bold">اصلاحِ نفس</span>
+          <span id="featuredCategory" class="text-sm sm:text-base text-teal-200 font-latin font-bold">معاشرتی آداب و تربیت</span>
         </div>
-        <h2 class="text-2xl sm:text-4xl font-bold mb-3 text-white leading-snug">
-          توبہ کی حقیقت اور استغفار کے روحانی اثرات
+        <h2 id="featuredTitle" class="text-2xl sm:text-4xl font-bold mb-3 text-white leading-snug">
+          بیوی کا موبائل پر خریداری میں مصروف ہونا کوتاہی ہے
         </h2>
-        <p class="text-base sm:text-lg text-teal-50 leading-relaxed font-normal">
-          انسان سے خطا ہو جانا فطری امر ہے، لیکن سچی توبہ اور اللہ تعالیٰ کی طرف رجوع کرنے کے آداب اور باطنی پاکیزگی کے حصول پر پرتاثیر خطاب۔
+        <p id="featuredDesc" class="text-base sm:text-lg text-teal-50 leading-relaxed font-normal">
+          گھریلو زندگی، میاں بیوی کے حقوق و فرائض اور موبائل فون کے بے جا استعمال سے پیدا ہونے والی کوتاہیوں پر حضرت مفتی محمد حسن صاحب دامت برکاتہم کی بصیرت افروز نصیحت۔
         </p>
       </div>
 
@@ -259,7 +259,7 @@
           <span>ابھی بیان سنیں</span>
         </button>
         
-        <button onclick="shareWhatsApp('توبہ کی حقیقت اور استغفار کے روحانی اثرات', 'https://www.youtube.com/watch?v=ZRqNATeQ-2E')" class="pill-btn p-3.5 bg-white/10 hover:bg-white/20 text-white transition border border-white/20" title="واٹس ایپ شیئر">
+        <button id="featuredShareBtn" onclick="shareWhatsApp('بیوی کا موبائل پر خریداری میں مصروف ہونا کوتاہی ہے', 'https://www.youtube.com/shorts/7qHc2Tzm620')" class="pill-btn p-3.5 bg-white/10 hover:bg-white/20 text-white transition border border-white/20" title="واٹس ایپ شیئر">
           <svg class="w-6 h-6 text-emerald-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 2C6.262 2 2 6.262 2 11.5c0 1.863.516 3.603 1.413 5.09L2 22l5.569-1.395A9.46 9.46 0 0011.5 21.999C16.738 22 21 17.738 21 12.5S16.738 2 11.5 2zm0 17.273a7.735 7.735 0 01-4.158-1.207l-.298-.178-3.308.828.845-3.231-.195-.313A7.746 7.746 0 013.728 11.5c0-4.289 3.483-7.773 7.772-7.773 4.29 0 7.773 3.484 7.773 7.773 0 4.29-3.483 7.773-7.773 7.773z"/></svg>
         </button>
       </div>
@@ -498,7 +498,17 @@
 
       renderCategoryPills();
       renderCardsList();
+      updateFeaturedCard();
       fetchLatestFromYouTube();
+    }
+
+    function updateFeaturedCard() {
+      if (!dataStorage.bayanat || dataStorage.bayanat.length === 0) return;
+      const top = dataStorage.bayanat[0];
+      document.getElementById("featuredCategory").textContent = top.category || "بیان";
+      document.getElementById("featuredTitle").textContent = top.title;
+      document.getElementById("featuredDesc").textContent = top.description || "";
+      document.getElementById("featuredShareBtn").onclick = () => shareWhatsApp(top.title, top.youtube_url);
     }
 
     async function fetchLatestFromYouTube() {
@@ -538,6 +548,7 @@
         if (updated) {
           saveStorage();
           renderCardsList();
+          updateFeaturedCard();
         }
       } catch (e) {
         // خاموشی سے فال بیک جاری رکھیں
