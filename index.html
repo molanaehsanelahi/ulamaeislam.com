@@ -437,44 +437,44 @@
       ],
       bayanat: [
         {
-          id: "item-1",
+          id: "yt-7qHc2Tzm620",
+          title: "بیوی کا موبائل پر خریداری میں مصروف ہونا کوتاہی ہے",
+          category: "معاشرتی آداب و تربیت",
+          youtube_url: "https://www.youtube.com/shorts/7qHc2Tzm620",
+          youtube_id: "7qHc2Tzm620",
+          duration: "شارٹ بیان",
+          date: "2026-12-03",
+          description: "گھریلو زندگی، میاں بیوی کے حقوق و فرائض اور موبائل فون کے بے جا استعمال سے پیدا ہونے والی کوتاہیوں پر حضرت مفتی محمد حسن صاحب دامت برکاتہم کی بصیرت افروز نصیحت۔"
+        },
+        {
+          id: "yt-ZRqNATeQ-2E",
           title: "توبہ کی حقیقت اور استغفار کے روحانی اثرات",
           category: "اصلاحِ نفس و تزکیہ",
           youtube_url: "https://www.youtube.com/watch?v=ZRqNATeQ-2E",
           youtube_id: "ZRqNATeQ-2E",
           duration: "بیان",
-          date: "2024-01-01",
-          description: "انسان سے خطا ہو جانا فطری امر ہے، لیکن سچی توبہ اور اللہ تعالیٰ کی طرف رجوع کرنے کے آداب اور باطنی پاکیزگی کے حصول پر پرتاثیر خطاب۔"
+          date: "2026-11-28",
+          description: "سچی توبہ، اللہ تعالیٰ کی طرف رجوع اور دل کی پاکیزگی کے حصول پر حضرت مولانا مفتی محمد حسن صاحب دامت برکاتہم کا پرتاثیر اصلاحی خطاب۔"
         },
         {
-          id: "item-2",
+          id: "yt-Gthy9PvSPt4",
           title: "نماز میں خشوع و خضوع اور قلبی حضوری",
           category: "فقہی مسائل و رہنمائی",
           youtube_url: "https://www.youtube.com/watch?v=Gthy9PvSPt4",
           youtube_id: "Gthy9PvSPt4",
           duration: "بیان",
-          date: "2024-01-01",
-          description: "نماز کو بے خیالی و وسوسوں سے بچانے اور قلبی حضوری کے ساتھ بارگاہِ الٰہی میں کھڑے ہونے کی مسنون و عملی تدابیر۔"
+          date: "2026-11-20",
+          description: "نماز کو وسوسوں اور بے خیالی سے بچانے اور بارگاہِ الٰہی میں قلبی حضوری کے ساتھ کھڑے ہونے کی مسنون و عملی تدابیر۔"
         },
         {
-          id: "item-3",
+          id: "yt-D8B9lQoMoRY",
           title: "رزقِ حلال کی برکات اور شبہات سے بچاؤ",
           category: "معاشرتی آداب و تربیت",
           youtube_url: "https://www.youtube.com/watch?v=D8B9lQoMoRY",
           youtube_id: "D8B9lQoMoRY",
           duration: "بیان",
-          date: "2024-01-01",
-          description: "حلال کمائی کی برکت، دعا کی قبولیت پر اس کا گہرا اثر اور دورِ حاضر کے مشکوک معاملات سے بچنے کے سنہری اصول۔"
-        },
-        {
-          id: "item-4",
-          title: "سیرتِ نبوی ﷺ اور موجودہ دور کے تقاضے",
-          category: "سیرتِ طیبہ ﷺ",
-          youtube_url: "https://www.youtube.com/watch?v=QmdvpNQWrHE",
-          youtube_id: "QmdvpNQWrHE",
-          duration: "بیان",
-          date: "2024-01-01",
-          description: "نبی اکرم ﷺ کے اخلاقِ حسنہ، حلم و عفو اور امتی کے لیے آپ ﷺ کے اسوۂ کامل کی عملی روشنی میں زندگی گزارنے کا طریقہ۔"
+          date: "2026-11-15",
+          description: "حلال کمائی کی برکت، دعا کی قبولیت پر اس کا اثر اور دورِ حاضر کے مشکوک معاملات سے بچنے کے سنہری شرعی اصول۔"
         }
       ]
     };
@@ -498,6 +498,50 @@
 
       renderCategoryPills();
       renderCardsList();
+      fetchLatestFromYouTube();
+    }
+
+    async function fetchLatestFromYouTube() {
+      try {
+        const rssUrl = encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id=UCifhQqfSBM6A3ZtquVTgMlQ");
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json.status !== "ok" || !Array.isArray(json.items)) return;
+
+        let updated = false;
+        const existingIds = new Set(dataStorage.bayanat.map(b => b.youtube_id));
+
+        // تازہ ترین ویڈیوز کو الٹا لوپ کریں تاکہ سب سے نئی ویڈیو سب سے اوپر (فرنٹ پر) آئے
+        json.items.slice(0, 8).reverse().forEach(item => {
+          const link = item.link || "";
+          const m = link.match(/(?:v=|shorts\/|youtu\.be\/)([^#\&\?]{11})/);
+          const ytId = m ? m[1] : null;
+          if (!ytId || existingIds.has(ytId)) return;
+
+          const cleanTitle = (item.title || "").split("|")[0].trim() || item.title;
+          const isShort = link.includes("/shorts/");
+          dataStorage.bayanat.unshift({
+            id: "yt-" + ytId,
+            title: cleanTitle,
+            category: "اصلاحِ نفس و تزکیہ",
+            youtube_url: link,
+            youtube_id: ytId,
+            duration: isShort ? "شارٹ بیان" : "نیا بیان",
+            date: (item.pubDate || "").split(" ")[0] || new Date().toISOString().split("T")[0],
+            description: `${cleanTitle} — حضرت مولانا مفتی محمد حسن صاحب دامت برکاتہم کا تازہ بیان۔`
+          });
+          existingIds.add(ytId);
+          updated = true;
+        });
+
+        if (updated) {
+          saveStorage();
+          renderCardsList();
+        }
+      } catch (e) {
+        // خاموشی سے فال بیک جاری رکھیں
+      }
     }
 
     function saveStorage() {
@@ -624,7 +668,9 @@
     }
 
     function playFeaturedVideo() {
-      playSelected("item-1");
+      if (dataStorage.bayanat.length > 0) {
+        playSelected(dataStorage.bayanat[0].id);
+      }
     }
 
     function playSelected(id) {
