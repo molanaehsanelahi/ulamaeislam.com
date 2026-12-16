@@ -111,8 +111,15 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white">
 
-  <!-- بالائی بارڈر پٹی -->
-  <div class="h-2 bg-gradient-to-r from-teal-500 via-sky-500 to-amber-500 w-full"></div>
+  <!-- بالائی گہری نیلی ٹاپ بار -->
+  <div class="bg-[#1d4e6b] text-white text-xs sm:text-sm py-2 px-4 border-b border-[#143a52]">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div id="topDate" class="font-latin text-sky-100"></div>
+      <div class="font-latin text-sky-100 flex items-center gap-2">
+        <span>contact@ulamaeislam.com</span>
+      </div>
+    </div>
+  </div>
 
   <!-- ۱۔ ہیڈر -->
   <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 shadow-sm">
@@ -154,50 +161,47 @@
     </div>
   </header>
 
-  <!-- ۲۔ ہیرو سیکشن -->
-  <section class="hero-mesh-gradient pt-16 pb-16 px-4 border-b border-teal-100/80 relative overflow-hidden">
-    
-    <div class="absolute -top-24 right-10 w-96 h-96 bg-teal-300/25 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-20 left-10 w-96 h-96 bg-sky-300/30 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- ۲۔ ہیرو سیکشن (مسجد الحرام کے باوقار پس منظر کے ساتھ) -->
+  <section class="relative pt-16 pb-20 px-4 border-b border-[#143a52] overflow-hidden bg-[#0f293a]" style="background-image: linear-gradient(rgba(15, 41, 58, 0.78), rgba(29, 78, 107, 0.85)), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;">
 
     <div class="max-w-4xl mx-auto text-center relative z-10">
       
       <!-- ٹاپ بیج -->
-      <div class="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-white/95 border-2 border-teal-200 shadow-sm text-sm sm:text-base font-bold text-teal-900 mb-6 backdrop-blur">
-        <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
+      <div class="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-white/15 border border-white/30 shadow-sm text-sm sm:text-base font-bold text-white mb-6 backdrop-blur-md">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
         <span>باضابطہ دینی و علمی مرکز</span>
-        <span class="text-teal-400">•</span>
-        <span class="text-sky-800">تزکیۂ باطن و فقہی رہنمائی</span>
+        <span class="text-sky-300">•</span>
+        <span class="text-amber-200">تزکیۂ باطن و فقہی رہنمائی</span>
       </div>
 
       <!-- اعزازی لقب -->
       <div class="mb-3">
-        <span class="inline-block text-base sm:text-lg font-bold bg-amberAccent-100 text-amberAccent-900 px-5 py-1.5 rounded-full border-2 border-amberAccent-300 shadow-sm">
+        <span class="inline-block text-base sm:text-lg font-bold bg-amber-400 text-slate-950 px-5 py-1.5 rounded-full border-2 border-amber-300 shadow-md">
           پیر طریقت رہبر شریعت محبوب الطلباء والصلحاء امام الصرف والنحو شیخ الحدیث
         </span>
       </div>
 
       <!-- مرکزی عنوان -->
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold text-slate-950 mb-3 tracking-tight">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold text-white mb-3 tracking-tight drop-shadow-md">
         حضرت مولانا مفتی محمد حسن صاحب
       </h1>
       
       <!-- القاب اور دعا -->
       <div class="flex items-center justify-center gap-3 mb-6 flex-wrap">
-        <span class="text-2xl sm:text-3xl text-brand-700 font-bold">
+        <span class="text-2xl sm:text-3xl text-amber-300 font-bold drop-shadow">
           دامت برکاتہم العالیہ
         </span>
       </div>
 
       <!-- وضاحتی پیراگراف -->
-      <p class="text-lg sm:text-xl text-slate-700 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
+      <p class="text-lg sm:text-xl text-sky-50 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
         آپ کے مستند علمی، فقہی اور اصلاحی بیانات کا جدید ذخیرہ۔ بغیر اشتہارات کے صاف ستھرے اور پرسکون انداز میں سنیں۔
       </p>
 
       <!-- سرچ بار -->
       <div class="max-w-xl mx-auto">
-        <div class="relative flex items-center bg-white rounded-full p-2 border-2 border-teal-300 shadow-lg shadow-teal-500/10 focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-teal-500/15 transition">
-          <div class="pr-4 text-teal-600">
+        <div class="relative flex items-center bg-white rounded-full p-2 border-2 border-[#1d4e6b] shadow-xl focus-within:border-amber-400 focus-within:ring-4 focus-within:ring-amber-400/25 transition">
+          <div class="pr-4 text-[#1d4e6b]">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -209,7 +213,7 @@
             class="w-full py-2.5 px-3 bg-transparent text-slate-800 placeholder-slate-400 text-base sm:text-lg focus:outline-none font-semibold"
             oninput="handleSearch()"
           />
-          <button onclick="resetFilters()" class="pill-btn px-5 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-900 text-sm sm:text-base font-bold shrink-0 transition border border-teal-200">
+          <button onclick="resetFilters()" class="pill-btn px-5 py-2.5 bg-[#1d4e6b] hover:bg-[#143a52] text-white text-sm sm:text-base font-bold shrink-0 transition">
             سب دکھائیں
           </button>
         </div>
@@ -217,14 +221,14 @@
 
       <!-- فیچر بیجز -->
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 text-sm sm:text-base font-bold">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 text-teal-900 border-2 border-teal-200 shadow-sm">
-          <span class="text-teal-600 text-lg">✓</span> مستند بیانات
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-white border border-white/30 backdrop-blur-sm">
+          <span class="text-amber-300 text-lg">✓</span> مستند بیانات
         </span>
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 text-sky-900 border-2 border-sky-200 shadow-sm">
-          <span class="text-sky-600 text-lg">✓</span> اشتہارات سے مکمل پاک
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-white border border-white/30 backdrop-blur-sm">
+          <span class="text-amber-300 text-lg">✓</span> اشتہارات سے مکمل پاک
         </span>
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberAccent-50 text-amberAccent-900 border-2 border-amberAccent-200 shadow-sm">
-          <span class="text-amberAccent-600 text-lg">✓</span> شرعی احتیاط (بغیر تصویر)
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-white border border-white/30 backdrop-blur-sm">
+          <span class="text-amber-300 text-lg">✓</span> شرعی احتیاط (بغیر تصویر)
         </span>
       </div>
 
@@ -483,6 +487,10 @@
     let searchFilter = "";
 
     function setupPortal() {
+      const dEl = document.getElementById("topDate");
+      if (dEl) {
+        dEl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      }
       const saved = localStorage.getItem("ulama_portal_v5");
       if (saved) {
         try {
