@@ -256,6 +256,10 @@
           </svg>
           <span>ابھی بیان سنیں</span>
         </button>
+
+        <button onclick="readFeaturedBayan()" class="pill-btn flex-grow md:flex-grow-0 px-6 py-3.5 bg-white/15 hover:bg-white/25 text-white text-base sm:text-lg font-bold flex items-center justify-center gap-2 border border-white/30 transition">
+          <span>📖 وعظ پڑھیں</span>
+        </button>
         
         <button id="featuredShareBtn" onclick="shareWhatsApp('بیوی کا موبائل پر خریداری میں مصروف ہونا کوتاہی ہے', 'https://www.youtube.com/shorts/7qHc2Tzm620')" class="pill-btn p-3.5 bg-white/10 hover:bg-white/20 text-white transition border border-white/20" title="واٹس ایپ شیئر">
           <svg class="w-6 h-6 text-emerald-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 2C6.262 2 2 6.262 2 11.5c0 1.863.516 3.603 1.413 5.09L2 22l5.569-1.395A9.46 9.46 0 0011.5 21.999C16.738 22 21 17.738 21 12.5S16.738 2 11.5 2zm0 17.273a7.735 7.735 0 01-4.158-1.207l-.298-.178-3.308.828.845-3.231-.195-.313A7.746 7.746 0 013.728 11.5c0-4.289 3.483-7.773 7.772-7.773 4.29 0 7.773 3.484 7.773 7.773 0 4.29-3.483 7.773-7.773 7.773z"/></svg>
@@ -370,6 +374,24 @@
     </div>
   </div>
 
+  <!-- تحریری وعظ پڑھنے کا ماڈل -->
+  <div id="readModal" class="fixed inset-0 bg-slate-950/75 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border-2 border-[#1d4e6b]/30 relative flex flex-col max-h-[90vh]">
+      <div class="p-5 flex justify-between items-start border-b border-slate-100 bg-slate-50">
+        <div>
+          <span id="readBadge" class="text-xs sm:text-sm font-bold text-[#1d4e6b] bg-sky-100 px-3.5 py-1 rounded-full border border-sky-200"></span>
+          <h4 id="readHeading" class="text-xl sm:text-2xl font-bold text-slate-900 mt-2"></h4>
+          <p class="text-sm text-brand-700 font-semibold mt-0.5">حضرت مولانا مفتی محمد حسن صاحب دامت برکاتہم</p>
+        </div>
+        <button onclick="closeReadModal()" class="text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-200 transition">✕</button>
+      </div>
+      <div id="readBody" class="p-6 sm:p-8 overflow-y-auto text-lg sm:text-xl text-slate-800 leading-loose whitespace-pre-line"></div>
+      <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button onclick="closeReadModal()" class="pill-btn px-6 py-2 bg-[#1d4e6b] text-white text-sm font-bold hover:bg-[#143a52] transition">بند کریں</button>
+      </div>
+    </div>
+  </div>
+
   <!-- فوٹر -->
   <footer class="bg-white border-t border-slate-200 mt-20 pt-14 pb-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -477,6 +499,7 @@
     };
 
     let dataStorage = null;
+    let transcriptsMap = {};
     let selectedCategory = "سبھی بیانات";
     let searchFilter = "";
 
@@ -500,7 +523,18 @@
       renderCategoryPills();
       renderCardsList();
       updateFeaturedCard();
+      loadTranscripts();
       fetchLatestFromYouTube();
+    }
+
+    async function loadTranscripts() {
+      try {
+        const res = await fetch("transcripts.json");
+        if (res.ok) {
+          transcriptsMap = await res.json();
+          renderCardsList();
+        }
+      } catch (e) {}
     }
 
     function updateFeaturedCard() {
@@ -617,7 +651,8 @@
       const filtered = dataStorage.bayanat.filter(b => {
         if (selectedCategory !== "سبھی بیانات" && b.category !== selectedCategory) return false;
         if (searchFilter) {
-          const combo = (b.title + " " + b.category + " " + (b.description || "")).toLowerCase();
+          const tText = transcriptsMap[b.youtube_id] || "";
+          const combo = (b.title + " " + b.category + " " + (b.description || "") + " " + tText).toLowerCase();
           if (!combo.includes(searchFilter)) return false;
         }
         return true;
@@ -661,12 +696,16 @@
             </p>
           </div>
 
-          <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
-            <button onclick="playSelected('${item.id}')" class="pill-btn flex-grow py-3 px-5 bg-teal-50 hover:bg-brand-700 text-teal-900 hover:text-white border-2 border-teal-200 text-base font-bold flex items-center justify-center gap-2 transition duration-200 shadow-sm">
+          <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button onclick="playSelected('${item.id}')" class="pill-btn flex-grow py-3 px-4 bg-teal-50 hover:bg-brand-700 text-teal-900 hover:text-white border-2 border-teal-200 text-base font-bold flex items-center justify-center gap-1.5 transition duration-200 shadow-sm">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
               </svg>
               <span>بیان سنیں</span>
+            </button>
+
+            <button onclick="readSelected('${item.id}')" class="pill-btn py-3 px-4 bg-sky-50 hover:bg-[#1d4e6b] text-[#1d4e6b] hover:text-white border-2 border-sky-200 text-base font-bold transition duration-200 shadow-sm">
+              وعظ پڑھیں
             </button>
             
             <button onclick="shareWhatsApp('${safeTitle}', '${safeUrl}')" title="واٹس ایپ شیئر" class="pill-btn p-3 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border-2 border-emerald-200 transition">
@@ -683,6 +722,26 @@
       if (dataStorage.bayanat.length > 0) {
         playSelected(dataStorage.bayanat[0].id);
       }
+    }
+
+    function readFeaturedBayan() {
+      if (dataStorage.bayanat.length > 0) {
+        readSelected(dataStorage.bayanat[0].id);
+      }
+    }
+
+    function readSelected(id) {
+      const item = dataStorage.bayanat.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("readHeading").textContent = item.title;
+      document.getElementById("readBadge").textContent = item.category;
+      const text = transcriptsMap[item.youtube_id];
+      document.getElementById("readBody").textContent = text ? text : "اس بیان کا تحریری وعظ جلد شامل کر دیا جائے گا، ان شاء اللہ۔";
+      document.getElementById("readModal").classList.remove("hidden");
+    }
+
+    function closeReadModal() {
+      document.getElementById("readModal").classList.add("hidden");
     }
 
     function playSelected(id) {
