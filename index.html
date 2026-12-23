@@ -529,7 +529,7 @@
 
     async function loadTranscripts() {
       try {
-        const res = await fetch("transcripts.json");
+        const res = await fetch("transcripts.json?v=" + Date.now());
         if (res.ok) {
           transcriptsMap = await res.json();
           renderCardsList();
